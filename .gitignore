@@ -1,0 +1,9 @@
+node_modules
+.next
+.env.local
+log-server/logs.json
+next-env.d.ts
+*.tsbuildinfo
+mongo-data
+.installed
+.seeded

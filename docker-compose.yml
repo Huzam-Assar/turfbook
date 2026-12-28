@@ -1,0 +1,31 @@
+# Starts the database, the log server and the app together:  docker compose up --build
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db   # the data survives when the container is removed
+
+  logs:
+    build: .
+    command: npm run logs
+    environment:
+      LOG_HOST: 0.0.0.0
+      LOG_FILE: /data/logs.json
+    volumes:
+      - log-data:/data
+
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/turfbook
+      JWT_SECRET: ${JWT_SECRET:-change-this-long-secret-before-going-online}
+      LOG_SERVER_URL: http://logs:4000
+    depends_on:
+      - mongo
+      - logs
+
+volumes:
+  mongo-data:
+  log-data:

@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer base {
+  *, ::before, ::after { border-color: var(--color-slate-200); }
+  button:not(:disabled), select, input[type="checkbox"] { cursor: pointer; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-700 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-light { @apply inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 aria-invalid:border-red-400 aria-invalid:focus:ring-red-100; }
+  .label { @apply flex flex-col gap-1.5 text-sm font-semibold text-slate-700; }
+  .hint { @apply text-xs font-medium text-red-600; }
+  .chip { @apply rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-semibold text-slate-600 transition hover:border-emerald-500; }
+  .chip-on { @apply border-emerald-600 bg-emerald-600 text-white; }
+  .error { @apply rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700; }
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pop { animation: pop 0.35s ease both; }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* Dark mode: the same pages, with darker surfaces and lighter text */
+html.dark { color-scheme: dark; }
+html.dark body { background: #0b1220; color: #e2e8f0; }
+html.dark :is(.card, .bg-white, .input, .btn-light, .chip:not(.chip-on), dialog) { background-color: #151f32; color: #e2e8f0; border-color: #2a3852; }
+html.dark :is(.bg-slate-100, .bg-slate-200) { background-color: #22304a; color: #cbd5e1; }
+html.dark :is(.text-slate-900, .text-slate-700, .label) { color: #e2e8f0; }
+html.dark :is(.text-slate-600, .text-slate-500) { color: #9fb0c8; }
+html.dark :is(.border, .border-t, .divide-y > *) { border-color: #2a3852; }
+html.dark :is(.hover\:bg-slate-100, .hover\:bg-emerald-50):hover { background-color: #22304a; }
